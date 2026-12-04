@@ -130,7 +130,10 @@ START TRANSACTION;
 UPDATE Players
 SET    FargoRating = 710
 WHERE  PlayerID > 0;          -- mistake: should have been PlayerID = 6
+SELECT FirstName, LastName, FargoRating      -- BEFORE ROLLBACK: every player shows 710 (wrong)
+FROM Players
+ORDER BY PlayerID;
 ROLLBACK;  -- All ratings go back to what they were
-SELECT FirstName, LastName, FargoRating      -- Nadia is still 700, Sara still 450...
+SELECT FirstName, LastName, FargoRating      -- AFTER ROLLBACK: Nadia is still 700, Sara still 450...
 FROM Players
 ORDER BY PlayerID;

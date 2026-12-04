@@ -16,4 +16,4 @@ Edge cases included: a player with no rating, a player with no phone, a player w
 
 **Transaction 1 (COMMIT):** after match 5, Luis Ortega's rating drops from 520 to 516. The transaction inserts the change into RatingHistory and updates Players together, so the history and the current rating always agree.
 
-**Transaction 2 (ROLLBACK):** the director meant to change only Nadia's rating, but the WHERE clause (`PlayerID > 0`) matched every player. ROLLBACK undoes it, and the SELECT after it shows every rating unchanged.
+**Transaction 2 (ROLLBACK):** the director meant to change only Nadia's rating, but the WHERE clause (`PlayerID > 0`) matched every player. A SELECT inside the transaction shows the wrong values (every player at 710) before ROLLBACK, and the SELECT after ROLLBACK shows every rating back to normal.
