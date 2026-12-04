@@ -27,7 +27,7 @@ Objective numbers refer to the Mission Objectives in `domain/README.md`.
 
 | Query | Objective | Tables | Functions | Type |
 | --- | --- | --- | --- | --- |
-| Q6 | 3 — Formats and game types | Formats, Matches, MatchResults | COUNT, AVG | GROUP BY, 3-table aggregate |
+| Q6 | 3 — Formats and game types | Formats, Matches, MatchResults | COUNT, AVG, SUM | GROUP BY, 3-table aggregate |
 | Q7 | 2 — Game total indicators | Players, MatchResults | COUNT, SUM | GROUP BY + HAVING |
 | Q8 | 2 — Game total indicators | Players, MatchResults | SUM, COUNT | GROUP BY + HAVING with scalar subquery |
 | Q9 | 4 — Match schedules and table assignments | Tournaments, Matches | COUNT, MIN, MAX | LEFT JOIN + aggregate (zero counts) |
@@ -35,7 +35,7 @@ Objective numbers refer to the Mission Objectives in `domain/README.md`.
 | Q11 | 2 — Fargo Ratings | Players | AVG | Scalar subquery in WHERE |
 | Q12 | 1 — Player identity and contact records | Players, MatchResults (subquery) | — | NOT IN subquery |
 
-**Q6 — Activity per format.** GROUP BY gives one row per format, so COUNT and AVG summarize each game type. 9-Ball is the most played (5 of 8 matches) with the longest average race (5.1).
+**Q6 — Activity per format.** GROUP BY gives one row per format. MatchResults has one row per player, so `AVG(RaceTo)` is the average race *per player*. To get a true per-match number, `SUM(GamesWon) / COUNT(DISTINCT MatchID)` divides the total games by the number of matches, so each match counts once. 9-Ball is the most played (5 of 8 matches), with an average race of 5.1 per player and 8.6 games per match.
 
 **Q7 — Players with 2+ wins.** SUM counts each player's wins, and HAVING keeps players with at least 2. WHERE can't do this because the win count only exists after GROUP BY. Nadia Rahimi and Sara Bennett are undefeated (2–0).
 
@@ -47,4 +47,4 @@ Objective numbers refer to the Mission Objectives in `domain/README.md`.
 
 **Q11 — Above-average ratings.** The inner query returns one value, the league average (534, unrated players ignored). The outer query keeps players above it: Nadia (700), Grace (610) and Omar (600).
 
-**Q12 — Players who never played.** The inner query lists every `PlayerID` in MatchResults, and NOT IN keeps players who aren't in that list. Emma Cole hasn't played, so the league can contact her using the email and phone shown.
+**Q12 — Players who never played.** The inner query lists every `PlayerID` in MatchResults, and NOT IN keeps players who aren't in that list. If that list ever contained a NULL, NOT IN would return no rows at all, so the subquery filters with `WHERE PlayerID IS NOT NULL`. (PlayerID is part of the MatchResults primary key, so it can't be NULL today, but the filter keeps the query safe.) Emma Cole hasn't played, so the league can contact her using the email and phone shown.

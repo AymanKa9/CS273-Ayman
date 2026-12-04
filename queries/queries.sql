@@ -88,12 +88,15 @@ ORDER BY m.MatchID;
 
 -- ── PHASE 5B: Aggregate & Subquery Queries ──────────────
 
--- Q6: Objective 3 — Show matches played, average race and average games won per game format
---     (3-table aggregate · GROUP BY · COUNT, AVG)
+-- Q6: Objective 3 — Show matches played, average race per player and average games played per match for each format
+--     (3-table aggregate · GROUP BY · COUNT, AVG, SUM)
+--     MatchResults has one row per player, so AVG(RaceTo) is per player.
+--     Games per match divides the total games by the number of matches,
+--     so every match counts once no matter how many player rows it has.
 SELECT f.FormatName,
-       COUNT(DISTINCT m.MatchID)   AS MatchesPlayed,
-       ROUND(AVG(mr.RaceTo), 2)    AS AvgRace,
-       ROUND(AVG(mr.GamesWon), 2)  AS AvgGamesWon
+       COUNT(DISTINCT m.MatchID)                               AS MatchesPlayed,
+       ROUND(AVG(mr.RaceTo), 2)                                AS AvgRacePerPlayer,
+       ROUND(SUM(mr.GamesWon) / COUNT(DISTINCT m.MatchID), 2)  AS AvgGamesPerMatch
 FROM Formats f
 INNER JOIN Matches m       ON f.FormatID = m.FormatID
 INNER JOIN MatchResults mr ON m.MatchID  = mr.MatchID
@@ -171,5 +174,7 @@ SELECT CONCAT(FirstName, ' ', LastName) AS Player,
        Email,
        Phone
 FROM Players
-WHERE PlayerID NOT IN (SELECT PlayerID FROM MatchResults)
+WHERE PlayerID NOT IN (SELECT PlayerID
+                       FROM MatchResults
+                       WHERE PlayerID IS NOT NULL)   -- one NULL in the list would make NOT IN return no rows
 ORDER BY LastName;
