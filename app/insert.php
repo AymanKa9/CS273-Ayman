@@ -30,7 +30,9 @@ if (isset($_POST['submit_form'])) {
     // Fargo Rating is optional (new players may not be rated yet), but if given
     // it must be a whole number from 100 to 900.
     if ($fargo_rating !== '') {
-        if (!ctype_digit($fargo_rating) || $fargo_rating < 100 || $fargo_rating > 900) {
+        $rating_check = filter_var($fargo_rating, FILTER_VALIDATE_INT,
+                                   ['options' => ['min_range' => 100, 'max_range' => 900]]);
+        if ($rating_check === false) {
             $errors[] = 'Fargo Rating must be a whole number from 100 to 900.';
         }
     }
