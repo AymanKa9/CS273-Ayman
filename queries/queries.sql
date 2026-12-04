@@ -38,8 +38,11 @@ LEFT  JOIN Matches m ON rh.MatchID  = m.MatchID
 LEFT  JOIN Formats f ON m.FormatID  = f.FormatID
 ORDER BY Player, rh.ChangedAt;
 
--- Q3: Objective 2 — Show matches played, matches won and games won for every player, including players who haven't played
+-- Q3: Objective 2 (game total indicators) — Show each player's current Fargo Rating next to
+--     matches played, matches won and games won, including players who haven't played
 --     (LEFT JOIN, zero counts)
+--     This query only DISPLAYS the current rating. Ratings are changed by the
+--     Phase 6 COMMIT transaction (RatingHistory INSERT + Players UPDATE), and Q2 shows those changes.
 SELECT CONCAT(p.FirstName, ' ', p.LastName) AS Player,
        p.FargoRating,
        COUNT(mr.MatchID)                                          AS MatchesPlayed,
