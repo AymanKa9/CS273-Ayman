@@ -2,7 +2,7 @@
 
 | File | What it does |
 | --- | --- |
-| `db.php` | PDO connection (ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES = false). Every page requires it. |
+| `db.example.php` | Template for `db.php`: the PDO connection (ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES = false) with placeholder credentials. Every page requires `db.php`. |
 | `insert.php` | Add Player form (Objective 1). Validates the input, runs a prepared INSERT into Players, then redirects to `read.php?added=1`. |
 | `read.php` | Match Results page (Objective 4), with filters for game format and match status. JOINs Matches, Formats, MatchResults and Players and shows every match, both players, their race, games won and the winner. |
 
@@ -26,10 +26,12 @@
 
 ## Run it
 1. Load the database: run `schema/schema.sql`, then `data/seed.sql` in MySQL Workbench.
-2. Start PHP's built-in server from the `app` folder, with your MySQL username and password:
+2. Create your own `db.php` from the template and put your MySQL username and password in it:
    ```
-   cd app
-   DB_USER=yourname DB_PASS=yourpassword php -S localhost:8080
+   cp app/db.example.php app/db.php
    ```
-   (`db.php` reads them with `getenv()`, so the password is never saved in this public repo. Without them it uses `root` with no password, like the class template.)
-3. Open http://localhost:8080/read.php
+   `db.php` is in `.gitignore`, so the real credentials are never committed.
+3. Start PHP's built-in server and open http://localhost:8080/read.php
+   ```
+   php -S localhost:8080 -t app
+   ```
