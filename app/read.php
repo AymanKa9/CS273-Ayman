@@ -107,7 +107,7 @@ try {
 <p>Every match: when and where it is played, its status, who played, the race each player had to reach, and who won.</p>
 
 <?php if (isset($_GET['added']) && $_GET['added'] === '1'): ?>
-  <p class="success">Record added.</p>
+  <p class="success">Player added successfully.</p>
 <?php endif; ?>
 
 <p><a href="insert.php">+ Add a player</a></p>

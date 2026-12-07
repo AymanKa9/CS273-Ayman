@@ -22,7 +22,7 @@
 - Errors are listed at the top of the form, and every field is re-filled from `$_POST`.
 - Prepared `INSERT` with named parameters (`:first_name`, ...), with no user input concatenated into the SQL.
 - Post-Redirect-Get: `header('Location: read.php?added=1'); exit;` so refreshing the page can't add the player twice.
-- `read.php` shows **"Record added."** when `?added=1` is in the URL, links to `insert.php`, and lists all players (newest first) so the new player is visible.
+- `read.php` shows **"Player added successfully."** when `?added=1` is in the URL, links to `insert.php`, and lists all players (newest first) so the new player is visible.
 
 ## Run it
 1. Load the database: run `schema/schema.sql`, then `data/seed.sql` in MySQL Workbench.
